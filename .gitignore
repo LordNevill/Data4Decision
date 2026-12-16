@@ -1,0 +1,11 @@
+.vscode/
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+.venv/
+venv/
+
+# Sorties générées par solution_finale.py
+submission_finale.csv
+stats_descriptives.png
+pred_vs_obs.png
