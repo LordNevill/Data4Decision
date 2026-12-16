@@ -1,42 +1,42 @@
 # Data4Decision — EY AI & Data Challenge 2026
 
-Équipe : Hermann & Neville
+Team: Hermann & Neville
 
-Prédiction de la qualité de l'eau (alcalinité totale **TA**, conductivité électrique **EC** et phosphore réactif dissous **DRP**) à partir de données satellitaires Landsat et climatiques TerraClimate.
+Water quality prediction of **total alkalinity (TA)**, **electrical conductivity (EC)** and **dissolved reactive phosphorus (DRP)** from Landsat satellite data and TerraClimate climate data.
 
-**Score leaderboard : 0.3629** (R² moyen sur TA, EC et DRP)
+**Leaderboard score: 0.3629** (mean R² across TA, EC and DRP)
 
-## Approche
+## Approach
 
-- **Variables** : 13 variables (Landsat, TerraClimate, temporelles et géographiques)
-- **TA et EC** : Random Forest
-- **DRP** : meilleur modèle parmi Random Forest, XGBoost et LightGBM, choisi sur un découpage 80/20
-- **Validation** : `train_test_split` 80/20 (`random_state=42`)
+- **Features**: 13 variables (Landsat, TerraClimate, temporal and geographic)
+- **TA and EC**: Random Forest
+- **DRP**: best model among Random Forest, XGBoost and LightGBM, selected on an 80/20 split
+- **Validation**: 80/20 `train_test_split` (`random_state=42`)
 
-## Contenu du dépôt
+## Repository contents
 
-| Fichier | Description |
+| File | Description |
 |---|---|
-| `solution_finale.py` | Script complet : préparation des données, entraînement, prédiction et graphiques |
-| `water_quality_training_dataset.csv` | Mesures de qualité de l'eau (cibles d'entraînement) |
-| `landsat_features_training.csv` / `landsat_features_validation.csv` | Variables Landsat |
-| `terraclimate_features_training.csv` / `terraclimate_features_validation.csv` | Variables TerraClimate |
-| `submission_template.csv` | Modèle de fichier de soumission (200 points) |
-| `Data4Decision_10minutes.pdf` | Présentation (10 minutes) |
-| `FICHE_SYNTHÉTIQUE.pdf` | Fiche synthétique du projet |
-| `IMAGE PITCH_180secondes.jpg` | Visuel du pitch de 180 secondes |
+| `solution_finale.py` | Full pipeline: data preparation, training, prediction and charts |
+| `water_quality_training_dataset.csv` | Water quality measurements (training targets) |
+| `landsat_features_training.csv` / `landsat_features_validation.csv` | Landsat features |
+| `terraclimate_features_training.csv` / `terraclimate_features_validation.csv` | TerraClimate features |
+| `submission_template.csv` | Submission template (200 locations) |
+| `Data4Decision_10minutes.pdf` | 10-minute presentation (in French) |
+| `FICHE_SYNTHÉTIQUE.pdf` | Project summary sheet (in French) |
+| `IMAGE PITCH_180secondes.jpg` | 180-second pitch visual |
 
-## Exécution
+## Usage
 
 ```bash
 pip install -r requirements.txt
 python solution_finale.py
 ```
 
-XGBoost et LightGBM sont facultatifs : sans eux, le script utilise seulement Random Forest.
+XGBoost and LightGBM are optional: without them, the script uses Random Forest only.
 
-Le script produit :
+The script produces:
 
-- `submission_finale.csv` : prédictions TA, EC et DRP pour les 200 points de validation
-- `stats_descriptives.png` : statistiques descriptives des données d'entraînement
-- `pred_vs_obs.png` : valeurs prédites et observées sur le découpage 80/20
+- `submission_finale.csv`: TA, EC and DRP predictions for the 200 validation locations
+- `stats_descriptives.png`: descriptive statistics of the training data
+- `pred_vs_obs.png`: predicted vs. observed values on the 80/20 split
